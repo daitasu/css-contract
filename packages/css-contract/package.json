@@ -1,0 +1,48 @@
+{
+  "name": "css-contract",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CSS Modules の値・トークン・variant を tsc で縛る TypeScript content mapper",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typescript": {
+    "contentMapper": {
+      "extensions": [
+        ".module.css"
+      ],
+      "exec": [
+        "node",
+        "dist/mapper.js"
+      ],
+      "compilerOptions": [],
+      "dynamicConfig": true
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/tsc.test.ts"
+  },
+  "dependencies": {
+    "css-tree": "^3.2.1",
+    "postcss": "^8.5.35",
+    "postcss-selector-parser": "^7.2.1",
+    "postcss-value-parser": "^4.2.0",
+    "vscode-jsonrpc": "^10.0.2"
+  },
+  "devDependencies": {
+    "@types/css-tree": "^3.2.0",
+    "@types/node": "^22.20.8"
+  }
+}

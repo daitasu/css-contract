@@ -1,0 +1,21 @@
+{
+  "name": "css-contract-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build -w css-contract",
+    "test": "npm run build && npm test -w css-contract",
+    "example:check": "npm run typecheck -w example-button",
+    "example:build": "npm run build -w example-button"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

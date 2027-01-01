@@ -1,0 +1,12 @@
+.root {
+  padding: var(--space-1) 13px;
+  padding-top: var(--space-9);
+  color: #3b82f6;
+  background: red;
+  colr: red;
+  display: flexx;
+  width: calc(100% - var(--space-9));
+  --space-1: 13px;
+  /* css-contract-ignore */
+  margin: 7px;
+}
