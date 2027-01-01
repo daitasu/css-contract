@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.tsbuildinfo
+packages/css-contract/test/fixtures/tmp-*/
