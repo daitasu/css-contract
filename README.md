@@ -1,43 +1,52 @@
-# css-contract
+<div align="center">
+  <img src="assets/logo.svg" alt="css-contract のロゴ" width="120">
+  <h1>css-contract</h1>
+  <p><b>CSS Modules の値、トークン、variant を、<code>tsc</code> だけで縛る。</b></p>
+  <p>
+    <img src="https://img.shields.io/badge/TypeScript-7.1-3178C6?style=for-the-badge&logoColor=white&logo=typescript" alt="TypeScript">
+    <img src="https://img.shields.io/badge/CSS%20Modules-000000?style=for-the-badge&logoColor=white&logo=cssmodules" alt="CSS Modules">
+    <img src="https://img.shields.io/badge/PostCSS-DD3A0A?style=for-the-badge&logoColor=white&logo=postcss" alt="PostCSS">
+    <img src="https://img.shields.io/badge/Node.js-%E2%89%A5%2022.18-5FA04E?style=for-the-badge&logoColor=white&logo=nodedotjs" alt="Node.js">
+  </p>
+  <img src="assets/screenshot.svg" alt="CSS の生の値と typo、variant の typo を tsc が報告している画面" width="888">
+  <p><sub>サンプルの CSS に対する実際の <code>tsc</code> の出力。</sub></p>
+</div>
 
-CSS Modules の値・トークン・variant を `tsc` だけで縛る、TypeScript 7.1 の content mapper です。
+TypeScript 7.1 の content mapper として動く。CSS は標準のまま書き、規約は設定ファイル 1 つに置く。独自の class 名もランタイムもないので、やめるときは設定を消すだけで済み、CSS はそのまま残る。
 
-CSS は標準のまま書き、規約は設定ファイル 1 つに置きます。独自の class 名もランタイムもないので、やめるときは設定を消すだけです。CSS はそのまま残ります。
+## 検査すること
 
-```css
-.root {
-  padding: 13px;
-}
-```
-
-```
-Button.module.css(2,12): error TS2322: Type '"13px"' is not assignable to type '"0" | Spacing'.
-```
+| 書いたもの | 結果 |
+| --- | --- |
+| `padding: 13px` | トークン以外の値なのでエラー |
+| `padding: var(--space-9)` | 存在しないトークンなのでエラー |
+| `colr: red`、`width: 10pxx` | プロパティ名や値の構文が誤りなのでエラー |
+| `background: red` | 設定で禁止したプロパティなのでエラー。理由も出る |
+| `--space-1: 13px` | `tokens` の外でトークンを上書きしているのでエラー |
+| `styles.rot` | 存在しない class なのでエラー |
+| `'data-variant': 'dangr'` | CSS にない variant なのでエラー |
 
 ## 使い方
 
-TypeScript 7.1 以上と Node.js 22.18 以上が必要です。まだ npm には公開していません。
+TypeScript 7.1 以上と Node.js 22.18 以上が必要。npm にはまだ公開していない。
 
-`tsconfig.json` に登録します。
+1. `tsconfig.json` に登録する。`include` に `.module.css` を入れると、どこからも import していない CSS も検査する
 
-```json
-{
-  "contentMappers": [{ "package": "css-contract" }],
-  "include": ["src", "src/**/*.module.css", "css-contract.config.ts"]
-}
-```
+   ```json
+   {
+     "contentMappers": [{ "package": "css-contract" }],
+     "include": ["src", "src/**/*.module.css", "css-contract.config.ts"]
+   }
+   ```
 
-`include` に `.module.css` を入れると、どこからも import されていない CSS も検査します。
+2. 同じ場所に `css-contract.config.ts` を置く（[設定](#設定)）
+3. 検査する。content mapper は外部のプログラムなので、TypeScript が `--runExternalCode` を求める
 
-検査には `--runExternalCode` が要ります。content mapper は外部のプログラムなので、TypeScript が明示的な許可を求めるためです。
-
-```sh
-tsc --noEmit --runExternalCode
-```
+   ```sh
+   tsc --noEmit --runExternalCode
+   ```
 
 ## 設定
-
-`tsconfig.json` と同じ場所に `css-contract.config.ts` を置きます。
 
 ```ts
 import { defineConfig } from 'css-contract'
@@ -58,21 +67,23 @@ export default defineConfig({
 ```
 
 | 項目 | 内容 | 参考にしたもの |
-|---|---|---|
-| `tokens` | トークンを定義した普通の CSS | Tailwind v4 の `@theme`。独自の at-rule は使わず `:root` に書く |
-| `theme` | 変数の接頭辞ごとにグループ名を付ける。`multipleOf` はトークン自体の値を縛る | Tailwind の `theme` と名前空間 |
-| `properties` | プロパティごとに選べる値を並べる | vanilla-extract (sprinkles) の `defineProperties` |
-| `syntax` | CSS のプロパティ名と値の構文も検査する。既定は `true` | |
-
-`properties` のキーには `*` が使えます。完全一致、長いパターンの順に優先します。
+| --- | --- | --- |
+| `tokens` | トークンを定義した CSS。`:root` に普通の変数として書く | Tailwind CSS v4 の `@theme` |
+| `theme` | 変数を接頭辞で分け、グループ名を付ける。`multipleOf` はトークン自体の値を縛る | Tailwind CSS の `theme` |
+| `properties` | プロパティごとに選べる値を並べる。キーには `*` が使え、完全一致、長いパターンの順に優先する | vanilla-extract の `defineProperties` |
+| `syntax` | プロパティ名と値の構文も検査する。既定は `true` | |
 
 ## variant
 
-`[data-*]` セレクタから型を作ります。
+`[data-*]` セレクタから型を作る。
 
 ```css
-.root[data-variant='danger'] {
-  background-color: var(--color-bg-danger);
+.root {
+  background-color: var(--color-bg-action);
+
+  &[data-variant='danger'] {
+    background-color: var(--color-bg-danger);
+  }
 }
 ```
 
@@ -80,11 +91,19 @@ export default defineConfig({
 import styles, { type Variants } from './Button.module.css'
 
 type Variant = Variants['root']['data-variant'] // 'danger' | undefined
+
+const Button = ({ variant }: { variant?: Variant }) => (
+  <button className={styles.root} data-variant={variant} />
+)
 ```
+
+<img src="assets/example.png" alt="青い保存ボタンと、赤く小さい削除ボタン" width="118">
+
+画像は [examples/button](examples/button) を Vite でビルドした画面。
 
 ## 例外
 
-直前のコメントに理由を書くと、その 1 宣言だけ検査しません。理由がないとエラーです。
+直前のコメントに理由を書くと、その 1 宣言だけ検査しない。理由がなければエラーになる。
 
 ```css
 /* css-contract-ignore: 外部ウィジェットの余白に合わせる */
@@ -93,10 +112,10 @@ padding: 13px;
 
 ## 制限
 
-- `border: 1px solid #ccc` のような一括指定の中の色は、`*color` では縛れません。`border: { forbid: '...' }` で個別指定に寄せてください。
-- `localsConvention`、`@value`、Sass、Less には対応していません。
-- 設定ファイルから import した別ファイルの変更は検知しません。
-- 未使用の class は検出しません。
+- `border: 1px solid #ccc` のような一括指定の中の色は、`*color` では縛れない。`border: { forbid: '...' }` で個別の指定に寄せる
+- `localsConvention`、`@value`、Sass、Less には対応していない
+- 設定ファイルから import した別のファイルの変更は検知しない
+- 使っていない class は検出しない
 
 ## 開発
 
@@ -104,6 +123,5 @@ padding: 13px;
 npm ci
 npm test
 npm run example:check
+npm run example:build
 ```
-
-`examples/button` に Vite と React の例があります。

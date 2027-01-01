@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 548" width="888" height="548" role="img" aria-label="tsc が CSS Modules の規約違反と variant の typo を報告しているターミナル">
+<rect x="0.5" y="0.5" width="887" height="547" rx="12" fill="#0d1117" stroke="#30363d"/>
+<circle cx="24" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="64" cy="20" r="6" fill="#28c840"/>
+<text x="444" y="24" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">css-contract</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13">
+<text x="24.0" y="62" fill="#8b949e" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$</text>
+<text x="39.6" y="62" fill="#e6edf3" textLength="195.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">npx tsc --runExternalCode</text>
+<text x="24.0" y="102" fill="#39c5cf" textLength="163.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">src/Button.module.css</text>
+<text x="187.8" y="102" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="195.6" y="102" fill="#d29922" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text x="203.4" y="102" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="211.2" y="102" fill="#d29922" textLength="15.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">12</text>
+<text x="234.6" y="102" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
+<text x="250.2" y="102" fill="#ff7b72" textLength="39.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">error</text>
+<text x="297.0" y="102" fill="#8b949e" textLength="54.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">TS2322:</text>
+<text x="359.4" y="102" fill="#e6edf3" textLength="436.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Type '"13px"' is not assignable to type '"0" | Spacing'.</text>
+<rect x="24.0" y="128" width="7.8" height="18" rx="2" fill="#e6edf3"/>
+<text x="24.0" y="142" fill="#0d1117" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text x="55.2" y="142" fill="#e6edf3" textLength="109.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">padding: 13px;</text>
+<text x="125.4" y="162" fill="#ff7b72" textLength="31.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">~~~~</text>
+<text x="24.0" y="202" fill="#39c5cf" textLength="163.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">src/Button.module.css</text>
+<text x="187.8" y="202" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="195.6" y="202" fill="#d29922" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="203.4" y="202" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="211.2" y="202" fill="#d29922" textLength="15.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">10</text>
+<text x="234.6" y="202" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
+<text x="250.2" y="202" fill="#ff7b72" textLength="39.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">error</text>
+<text x="297.0" y="202" fill="#8b949e" textLength="54.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">TS2322:</text>
+<text x="359.4" y="202" fill="#e6edf3" textLength="491.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Type '"#3b82f6"' is not assignable to type '"currentColor" | "t</text>
+<text x="24.0" y="222" fill="#e6edf3" textLength="163.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ransparent" | Color'.</text>
+<rect x="24.0" y="248" width="7.8" height="18" rx="2" fill="#e6edf3"/>
+<text x="24.0" y="262" fill="#0d1117" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="55.2" y="262" fill="#e6edf3" textLength="117.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">color: #3b82f6;</text>
+<text x="109.8" y="282" fill="#ff7b72" textLength="54.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">~~~~~~~</text>
+<text x="24.0" y="322" fill="#39c5cf" textLength="163.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">src/Button.module.css</text>
+<text x="187.8" y="322" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="195.6" y="322" fill="#d29922" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">4</text>
+<text x="203.4" y="322" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="211.2" y="322" fill="#d29922" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="226.8" y="322" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
+<text x="242.4" y="322" fill="#ff7b72" textLength="39.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">error</text>
+<text x="289.2" y="322" fill="#8b949e" textLength="54.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">TS2820:</text>
+<text x="351.6" y="322" fill="#e6edf3" textLength="499.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Type '"colr"' is not assignable to type 'CssProperty'. Did you m</text>
+<text x="24.0" y="342" fill="#e6edf3" textLength="109.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ean '"color"'?</text>
+<rect x="24.0" y="368" width="7.8" height="18" rx="2" fill="#e6edf3"/>
+<text x="24.0" y="382" fill="#0d1117" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">4</text>
+<text x="55.2" y="382" fill="#e6edf3" textLength="78.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">colr: red;</text>
+<text x="55.2" y="402" fill="#ff7b72" textLength="31.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">~~~~</text>
+<text x="24.0" y="442" fill="#39c5cf" textLength="109.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">src/Button.tsx</text>
+<text x="133.2" y="442" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="141.0" y="442" fill="#d29922" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="148.8" y="442" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">:</text>
+<text x="156.6" y="442" fill="#d29922" textLength="15.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">14</text>
+<text x="180.0" y="442" fill="#e6edf3" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
+<text x="195.6" y="442" fill="#ff7b72" textLength="39.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">error</text>
+<text x="242.4" y="442" fill="#8b949e" textLength="54.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">TS2820:</text>
+<text x="304.8" y="442" fill="#e6edf3" textLength="546.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Type '"dangr"' is not assignable to type '"danger" | "primary" | undef</text>
+<text x="24.0" y="462" fill="#e6edf3" textLength="241.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ined'. Did you mean '"danger"'?</text>
+<rect x="24.0" y="488" width="7.8" height="18" rx="2" fill="#e6edf3"/>
+<text x="24.0" y="502" fill="#0d1117" textLength="7.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="39.6" y="502" fill="#e6edf3" textLength="499.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve">export const variant: Variants['root']['data-variant'] = 'dangr'</text>
+<text x="141.0" y="522" fill="#ff7b72" textLength="54.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve">~~~~~~~</text>
+</g>
+</svg>
