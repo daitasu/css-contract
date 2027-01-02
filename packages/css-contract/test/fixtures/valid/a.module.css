@@ -1,0 +1,21 @@
+@font-face { font-family: X; src: url(x.woff2); }
+.root {
+  padding: var(--space-1) var(--space-2);
+  margin: 0 auto !important;
+  color: inherit;
+  width: calc(100% - var(--space-1));
+  display: flex;
+  --local: 13px;
+  &[data-variant='danger'] { color: var(--color-danger); }
+  &[data-variant='primary']:hover { color: var(--color-text); }
+  &[data-open] { margin: 0; }
+  .icon { opacity: 0.5; }
+  @media (width > 600px) { padding: 0; }
+}
+.root:not([data-size='sm']) .label { color: var(--color-text); }
+:global(.legacy) .label { opacity: 1; }
+.label {
+  /* css-contract-ignore: 外部ウィジェットの余白に合わせる */
+  padding: 13px;
+}
+@keyframes fade { from { opacity: 0; } 50% { opacity: 0.5; } }

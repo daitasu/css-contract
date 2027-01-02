@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="css-contract のロゴ: 波括弧のあいだに押された検印">
+  <defs>
+    <linearGradient id="brace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2a8ff"/>
+      <stop offset="1" stop-color="#8250df"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0d1117" stroke="#30363d" stroke-width="4"/>
+  <!-- CSS の波括弧 -->
+  <g fill="none" stroke="url(#brace)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 116 Q122 116 122 164 V212 Q122 256 80 256 Q122 256 122 300 V348 Q122 396 170 396"/>
+    <path d="M342 116 Q390 116 390 164 V212 Q390 256 432 256 Q390 256 390 300 V348 Q390 396 342 396"/>
+  </g>
+  <!-- 契約の検印 -->
+  <g transform="rotate(-8 256 256)">
+    <circle cx="256" cy="256" r="84" fill="none" stroke="#ff7b72" stroke-width="14"/>
+    <circle cx="256" cy="256" r="64" fill="none" stroke="#ff7b72" stroke-width="4" opacity="0.6"/>
+    <path d="M222 258 L247 283 L292 230" fill="none" stroke="#ff7b72" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
